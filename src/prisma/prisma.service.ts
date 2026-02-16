@@ -1,4 +1,19 @@
 import { Injectable } from '@nestjs/common';
+import { PrismaClient } from '../generated/prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
-export class PrismaService {}
+export class PrismaService extends PrismaClient {
+    constructor(private config: ConfigService) {
+        const connectionString = config.get<string>('DATABASE_URL');
+
+        if (!connectionString) {
+            throw new Error('DATABASE_URL is not set (ConfigService).');
+        }
+
+        super({
+            adapter: new PrismaPg({ connectionString }),
+        });
+    }
+}

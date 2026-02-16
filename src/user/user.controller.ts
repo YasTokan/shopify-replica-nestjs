@@ -1,5 +1,8 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { AuthDto } from './dtos/';
 import { UserService } from './user.service';
+import { ResponseDto } from './dtos/response.dto';
+import { JwtService } from '@nestjs/jwt';
 
 @Controller('user')
 export class UserController {
@@ -13,13 +16,17 @@ export class UserController {
     }
 
     @Post()
-    createUser() {
-        return this.userService.createUser();
+    async createUser(@Body() body: AuthDto): Promise<{ responseDto: ResponseDto }> {
+        //return
+        return await this.userService.createUser(body);
     }
 
     @Post('login')
-    loginUser() {
-        return this.userService.loginUser();
+    loginUser(@Body() body: AuthDto) {
+        return this.userService.loginUser(body);
     }
+
+    
+   
 
 }
